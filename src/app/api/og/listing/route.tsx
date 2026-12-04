@@ -1,9 +1,9 @@
 // src/app/api/og/listing/route.tsx
 //
-// Preview endpoint for the announcement card. The bot does not go through
-// here — it calls renderListingCard directly, so a card is never one HTTP hop
-// away from the post that needs it. This exists so the layout can be looked at
-// in a browser while it is being worked on.
+// Serves the listing card as an image. The seller's own share post fetches it
+// from the browser, because the renderer only runs on the server. The bot does
+// not go through here — it calls renderListingCard directly, so its card is
+// never one HTTP hop away from the post that needs it.
 
 import { NextRequest } from 'next/server';
 import { renderListingCard } from '@/lib/og/listing-card';

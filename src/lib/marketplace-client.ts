@@ -1117,6 +1117,35 @@ export class MarketplaceClient {
   }
 
   /**
+   * Fetch the listing's branded card from the site and upload it to the
+   * seller's repo, since a post can only reference blobs in its own repo.
+   *
+   * The card is drawn on the server (it needs fonts and a WebAssembly
+   * renderer), so the browser asks the preview route for it. Returns undefined
+   * on any failure and the caller falls back to the product photo.
+   */
+  private async uploadListingCard(listingUri: string): Promise<unknown | undefined> {
+    try {
+      const res = await fetch(`/api/og/listing?uri=${encodeURIComponent(listingUri)}`, {
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok || !res.headers.get('content-type')?.startsWith('image/')) return undefined;
+
+      const bytes = new Uint8Array(await res.arrayBuffer());
+      // bsky.social rejects a blob over 1MB; leave room for multipart overhead.
+      if (bytes.byteLength === 0 || bytes.byteLength > 950_000) return undefined;
+
+      const upload = await this.agent.uploadBlob(bytes, { encoding: 'image/jpeg' });
+      return upload.data.blob;
+    } catch (error) {
+      logger.warn('Card render failed, sharing with the product photo', {
+        meta: { listingUri, error: (error as Error).message },
+      });
+      return undefined;
+    }
+  }
+
+  /**
    * Post the listing to the user's Bluesky feed
    */
   async shareListingOnBluesky(listingData: Record<string, any>, uri: string): Promise<void> {
@@ -1178,32 +1207,23 @@ export class MarketplaceClient {
       // Automatically detect mentions (@openmkt.app) and links
       await rt.detectFacets(this.agent);
 
-      // Prepare embed if images exist
-      let embed;
-      // listingData.images is already processed blobs from createRecord
-      if (listingData.images && Array.isArray(listingData.images) && listingData.images.length > 0) {
-        const thumbBlob = listingData.images[0];
+      // The thumbnail is the branded card the bot announcement uses, so both
+      // posts about a listing look the same. The bare photo is only the
+      // fallback: Bluesky crops a thumbnail to its card shape, which cut the
+      // top off portrait shots like a shirt on a hanger.
+      // listingData.images is already processed blobs from createRecord.
+      const photoBlob = Array.isArray(listingData.images) ? listingData.images[0] : undefined;
+      const thumb = (await this.uploadListingCard(uri)) ?? photoBlob;
 
-        embed = {
-          $type: 'app.bsky.embed.external',
-          external: {
-            uri: listingUrl,
-            title: `${embedAction}: ${listingData.title} - ${priceStr}`,
-            description: listingData.description || 'Check out this item on Open Market',
-            thumb: thumbBlob
-          }
-        };
-      } else {
-        // Text-only embed (just the link card without image)
-        embed = {
-          $type: 'app.bsky.embed.external',
-          external: {
-            uri: listingUrl,
-            title: `${embedAction}: ${listingData.title} - ${priceStr}`,
-            description: listingData.description || 'Check out this item on Open Market',
-          }
-        };
-      }
+      const embed = {
+        $type: 'app.bsky.embed.external',
+        external: {
+          uri: listingUrl,
+          title: `${embedAction}: ${listingData.title} - ${priceStr}`,
+          description: listingData.description || 'Check out this item on Open Market',
+          ...(thumb ? { thumb } : {}),
+        },
+      };
 
       const postResult = await this.agent.post({
         text: rt.text,
