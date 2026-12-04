@@ -57,6 +57,23 @@ export type StoreListing = MarketplaceListing & {
  */
 const APPVIEW_BUDGET_MS = 3500;
 
+/**
+ * How long a store page will wait on the seller's PDS when the index has
+ * already answered.
+ *
+ * The PDS is read alongside the index, not after it, so on a normal visit this
+ * costs nothing extra. The budget only decides what happens when the PDS is
+ * slow: the page goes out with the index's answer rather than waiting.
+ */
+const PDS_BUDGET_MS = 2500;
+
+/** Resolves to null if the promise has not settled in time. */
+function within<T>(promise: Promise<T>, ms: number): Promise<T | null> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), ms); });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}
+
 /** Avatar URLs look like https://cdn.bsky.app/img/avatar/plain/did:plc:…/bafkrei…@jpeg */
 function extractAvatarCid(avatarUrl?: string): string | undefined {
   if (!avatarUrl) return undefined;
@@ -148,48 +165,37 @@ export async function fetchStoreByHandle(handle: string): Promise<StoreData | nu
       authorAvatarCid: extractAvatarCid(profileData.avatar),
     };
 
-    // One indexed query for this seller, covering both collections, instead of
-    // resolving their PDS and listing each collection from it. Null means the
-    // index did not answer, which falls through to the direct read below.
-    //
-    // The budget matters because this blocks the page. A warm index answers in
-    // about 130ms; the client's default would wait six seconds for a cold
-    // tunnel before giving up, and the fallback still has to run after that.
     // The seller's PDS, resolved once and shared by the shop read and the
-    // listings fallback below — they used to each pay their own PLC lookup.
+    // listings read below — they used to each pay their own PLC lookup.
     const pdsPromise = resolvePds(profileData.did);
 
     // Started here, awaited after the listings. The shop record does not depend
     // on them, so it overlaps rather than adding a round trip to the page.
     const shopPromise = pdsPromise.then(pds => fetchShop(pds, profileData.did));
 
-    const indexed = await fetchListingsFromAppView({
-      did: profileData.did,
-      limit: 100,
-      timeoutMs: APPVIEW_BUDGET_MS,
-    });
-
-    let listings: StoreListing[];
-
-    if (indexed) {
-      listings = toLegacyListings(indexed).map(listing => ({
-        ...(listing as any),
-        ...author,
-      }));
-    } else {
-      // Direct from the seller's PDS. Slower — it costs a handle resolution, a
-      // PLC lookup and one request per collection — but it is the source of
-      // truth, so a store page still works with the index down.
-      const pdsAgent = new BskyAgent({ service: await pdsPromise });
+    // Listings straight from the seller's PDS, which is the source of truth.
+    // Null means the PDS did not answer.
+    //
+    // This used to run only when the index failed to answer. But an index
+    // that answers can still be wrong: it learns about records from a live
+    // stream, and anything published while that stream was down never
+    // arrives. A seller then sees their store missing items they can see in
+    // their own repo. Reading the PDS every time is what catches that, and it
+    // also drops listings the seller deleted that the index still holds.
+    const directPromise = pdsPromise.then(async (pds): Promise<StoreListing[] | null> => {
+      const pdsAgent = new BskyAgent({ service: pds });
 
       // A store's listings span both collections during the migration.
       const listingsResults = await Promise.all(
         READ_COLLECTIONS.map(collection =>
           pdsAgent.api.com.atproto.repo
-            .listRecords({ repo: profileData.did, collection, limit: 50 })
+            .listRecords({ repo: profileData.did, collection, limit: 100 })
             .catch(() => null)
         )
       );
+
+      // Every collection failing is the PDS not answering, not an empty store.
+      if (listingsResults.every(result => !result?.success)) return null;
 
       const rawRecords = listingsResults.flatMap(result =>
         result?.success ? result.data.records : []
@@ -197,7 +203,7 @@ export async function fetchStoreByHandle(handle: string): Promise<StoreData | nu
 
       // Images come from the normalized `images` array rather than a regex over
       // the stringified record, which matched any CID anywhere in it.
-      listings = normalizeListings(
+      return normalizeListings(
         rawRecords.map(record => ({
           record: record.value as any,
           uri: record.uri,
@@ -208,6 +214,31 @@ export async function fetchStoreByHandle(handle: string): Promise<StoreData | nu
         ...(toLegacyListing(listing) as any),
         ...author,
       }));
+    }).catch(() => null);
+
+    // The budget matters because this blocks the page. A warm index answers in
+    // about 130ms; the client's default would wait six seconds for a cold
+    // tunnel before giving up.
+    const indexed = await fetchListingsFromAppView({
+      did: profileData.did,
+      limit: 100,
+      timeoutMs: APPVIEW_BUDGET_MS,
+    });
+
+    let listings: StoreListing[];
+
+    if (indexed) {
+      // The PDS has been loading the whole time the index was; give it a
+      // little longer, and fall back to the index's answer if it is slow.
+      listings =
+        (await within(directPromise, PDS_BUDGET_MS)) ??
+        toLegacyListings(indexed).map(listing => ({
+          ...(listing as any),
+          ...author,
+        }));
+    } else {
+      // No index: the PDS is all there is, however long it takes.
+      listings = (await directPromise) ?? [];
     }
 
     // Sort by creation date (newest first)
