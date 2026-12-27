@@ -1306,5 +1306,21 @@
     "body": "O Open Market encerra em 15 de janeiro de 2027, então não aceitamos mais novos anúncios. Até lá, você ainda pode editar ou excluir os que já tem.",
     "myListings": "Meus anúncios",
     "browse": "Explorar anúncios"
+  },
+  "goodbye": {
+    "metaTitle": "O Open Market se despede",
+    "metaDescription": "O Open Market encerrou em 15 de janeiro de 2027. Obrigado a todos que fizeram parte.",
+    "titleLine1": "Adeus,",
+    "titleLine2": "e obrigado.",
+    "body": "O Open Market encerrou em 15 de janeiro de 2027. Foi um experimento de um ano para comprar e vender no Protocolo AT. Aprendemos muito, e estamos felizes e orgulhosos do que ele se tornou.",
+    "sellersTitle": "A quem vendeu aqui",
+    "sellersBody": "Obrigado por confiar em nós para mostrar sua arte e seus produtos.",
+    "communityTitle": "A todos os outros",
+    "communityBody": "Obrigado por visitar, comprar, compartilhar anúncios e nos enviar comentários.",
+    "listingsTitle": "O que acontece com os anúncios?",
+    "listingsBody": "Eles sempre ficaram guardados na conta de cada vendedor, não no Open Market. Continuam lá e continuam sendo do vendedor.",
+    "bluesky": "Encontre-nos no Bluesky",
+    "github": "Veja o código no GitHub",
+    "language": "Idioma"
   }
 }
