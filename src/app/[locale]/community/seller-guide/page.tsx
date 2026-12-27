@@ -74,14 +74,6 @@ export default async function SellerGuidePage({
                         </div>
                     ))}
                 </div>
-
-                <div className="bg-blue-50 rounded-xl p-8 text-center">
-                    <h2 className="text-2xl font-bold text-primary-color mb-4">{t('ctaTitle')}</h2>
-                    <p className="text-text-secondary mb-6 max-w-lg mx-auto">{t('ctaBody')}</p>
-                    <Link href="/create-listing" className="inline-block bg-primary-color text-white px-8 py-3 rounded-lg font-semibold hover:bg-primary-light hover:text-white transition-colors shadow-sm">
-                        {t('ctaButton')}
-                    </Link>
-                </div>
             </div>
         </div>
     );

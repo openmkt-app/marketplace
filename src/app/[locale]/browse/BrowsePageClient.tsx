@@ -1172,19 +1172,7 @@ const BrowsePageClient = ({ initialListings = [] }: BrowsePageClientProps) => {
               <svg xmlns="http://www.w3.org/2000/svg" className="h-16 w-16 mx-auto text-neutral-medium mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
               </svg>
-              <h2 className="text-xl font-semibold mb-2 text-text-primary">{t('noListingsTitle')}</h2>
-              <p className="text-text-secondary mb-6">
-                {t('noListingsBody')}
-              </p>
-              <Link
-                href="/create-listing"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-sky-600 text-white font-semibold rounded-xl hover:bg-sky-700 transition-colors"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                </svg>
-                {t('listFirstItem')}
-              </Link>
+              <h2 className="text-xl font-semibold text-text-primary">{t('noListingsTitle')}</h2>
             </div>
           </div>
         ) : (

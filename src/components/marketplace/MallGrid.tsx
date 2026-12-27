@@ -2,8 +2,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
-import { Store, Plus, ShoppingBag } from 'lucide-react';
+import { Store } from 'lucide-react';
 import StoreCard, { SellerWithListings } from './StoreCard';
 
 interface MallGridProps {
@@ -77,37 +76,6 @@ export default function MallGrid({ sellers }: MallGridProps) {
                 {filteredSellers.map((seller) => (
                     <StoreCard key={seller.did} seller={seller} flaggedUris={flaggedUris} />
                 ))}
-
-                {/* Call to Action Card - Updated Design */}
-                {activeCategory === 'all' && (
-                    <div className="group relative rounded-3xl overflow-hidden border-2 border-dashed border-gray-300 hover:border-yellow-400 transition-all duration-300 flex flex-col items-center justify-center text-center p-8 bg-gray-50/50 hover:bg-yellow-50/30 min-h-[420px]">
-                        <div className="w-20 h-20 rounded-full bg-white shadow-sm flex items-center justify-center text-gray-300 group-hover:text-yellow-500 group-hover:scale-110 transition-all duration-300 mb-6">
-                            <Plus size={40} />
-                        </div>
-                        <h3 className="text-2xl font-bold text-slate-900 mb-2">{t('ctaTitle')}</h3>
-                        <p className="text-slate-500 text-sm max-w-xs mb-8">
-                            {t('ctaDescription')}
-                        </p>
-                        <div className="flex flex-col gap-3 w-full px-8">
-                            <Link
-                                href="/create-listing"
-                                className="bg-slate-900 text-white w-full py-3 rounded-full font-bold text-sm shadow-lg hover:bg-yellow-400 hover:text-slate-900 hover:shadow-yellow-400/30 transition-all transform hover:-translate-y-1 inline-flex items-center justify-center gap-2"
-                            >
-                                <Plus size={16} />
-                                {t('claimSpot')}
-                            </Link>
-                            {/* Import from Etsy - Hidden until API Key is ready
-                            <Link
-                                href="/mall/import"
-                                className="bg-white text-slate-900 border border-slate-200 w-full py-3 rounded-full font-bold text-sm hover:bg-slate-50 transition-all inline-flex items-center justify-center gap-2"
-                            >
-                                <ShoppingBag size={16} />
-                                {t('importEtsy')}
-                            </Link>
-                            */}
-                        </div>
-                    </div>
-                )}
             </div>
 
             {filteredSellers.length === 0 && (

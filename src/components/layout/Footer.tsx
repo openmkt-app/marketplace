@@ -46,11 +46,6 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/create-listing" className="text-text-primary hover:text-primary-color transition-colors">
-                  {t('createListing')}
-                </Link>
-              </li>
-              <li>
                 <Link href="/login" className="text-text-primary hover:text-primary-color transition-colors">
                   {t('signIn')}
                 </Link>

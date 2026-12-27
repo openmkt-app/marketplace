@@ -21,7 +21,6 @@
     "browse": "Explorar anuncios",
     "mall": "El Centro",
     "gallery": "La Galería",
-    "sellItem": "Vender artículo",
     "myListings": "Mis anuncios",
     "logIn": "Iniciar sesión",
     "logOut": "Cerrar sesión",
@@ -37,7 +36,6 @@
     "quickLinks": "Enlaces rápidos",
     "home": "Inicio",
     "browse": "Explorar anuncios",
-    "createListing": "Crear anuncio",
     "signIn": "Iniciar sesión",
     "community": "Comunidad",
     "whatIsOpenMarket": "¿Qué es Open Market?",
@@ -97,8 +95,6 @@
     "viewDetails": "Ver detalles",
     "mapViewComingSoon": "¡La vista de mapa llegará pronto! Los anuncios se mostrarán en un mapa interactivo.",
     "noListingsTitle": "Aún no hay anuncios",
-    "noListingsBody": "¡Sé el primero en publicar un artículo en el mercado descentralizado!",
-    "listFirstItem": "Publica tu primer artículo",
     "noResultsTitle": "No hay anuncios coincidentes",
     "noResultsBody": "No hemos podido encontrar ningún anuncio que coincida con tus filtros actuales. Prueba a ajustar tus criterios de búsqueda.",
     "resetFilters": "Restablecer filtros",
@@ -146,16 +142,9 @@
     "activeStores": "Tiendas activas",
     "itemsListed": "Artículos publicados",
     "noStoresTitle": "Aún no hay tiendas en línea",
-    "noStoresBody": "¡Sé el primero en abrir una tienda en línea! Crea un anuncio y marca \"En línea / Tienda\" para aparecer aquí.",
-    "createFirst": "Crea tu primer anuncio",
     "commissionPromoTitle": "¿Buscas arte por encargo?",
     "commissionPromoBody": "La Galería reúne a artistas del Atmosphere abiertos a comisiones: ilustración, diseño gráfico y mucho más.",
-    "visitGallery": "Visita la Galería",
-    "ctaTitle": "¿Quieres abrir tu propia tienda?",
-    "ctaBody": "¡Es gratis y sencillo! Inicia sesión con tu cuenta del Atmosphere y crea tu primer anuncio.",
-    "createListing": "Crear un anuncio",
-    "importEtsy": "Importar desde Etsy",
-    "readSellerGuide": "Lee la guía del vendedor"
+    "visitGallery": "Visita la Galería"
   },
   "gallery": {
     "metadata": {
@@ -170,11 +159,6 @@
     "artists": "Artistas",
     "commissionTypes": "Tipos de comisión",
     "noArtistsTitle": "Aún no hay artistas por encargo",
-    "noArtistsBody": "¡Sé el primero! Crea un anuncio en \"Artes digitales y comisiones\" para aparecer en La Galería.",
-    "listYourCommissions": "Publica tus comisiones",
-    "ctaTitle": "¿Quieres mostrar tus comisiones?",
-    "ctaBody": "¡Es gratis! Inicia sesión con tu cuenta del Atmosphere, crea un anuncio en Artes digitales y comisiones, y aparecerás automáticamente en La Galería.",
-    "browseMall": "Explorar el Centro",
     "filters": {
       "all": "Todos los artistas",
       "illustration": "Ilustración",
@@ -184,8 +168,6 @@
       "otherDigital": "Otro digital"
     },
     "noFiltered": "Aún no hay artistas en esta categoría.",
-    "ctaCardTitle": "¿Abierto a comisiones?",
-    "ctaCardBody": "Publica tus tipos de comisión en Open Market y deja que la comunidad Atmosphere te descubra.",
     "commissionsOpen": "{count, plural, =0 {Sin comisiones abiertas} one {# comisión abierta} other {# comisiones abiertas}}",
     "waitlist": "Lista de espera / Cerrado",
     "portfolio": "Portafolio",
@@ -259,10 +241,7 @@
     "commTip1": "Responde a los mensajes lo antes posible.",
     "commTip2": "Sé educado y profesional.",
     "commTip3": "Indica claramente tu disponibilidad para quedar.",
-    "commTip4": "Marca los artículos como \"Vendido\" justo después de la venta.",
-    "ctaTitle": "¿Listo para empezar a vender?",
-    "ctaBody": "Únete hoy a nuestra comunidad de compradores y vendedores. Es gratis, descentralizado y está construido sobre la web abierta.",
-    "ctaButton": "Crea tu primer anuncio"
+    "commTip4": "Marca los artículos como \"Vendido\" justo después de la venta."
   },
   "privacyPolicy": {
     "metadata": {
@@ -817,10 +796,6 @@
     }
   },
   "mallGrid": {
-    "ctaTitle": "Hazte descubrir en Atmosphere",
-    "ctaDescription": "No vuelvas a construir tu tienda desde cero. Configura tu perfil, usa nuestro Magic Link para indexar tu tienda actual y comienza a recibir visitas en minutos.",
-    "claimSpot": "Reclamar mi lugar",
-    "importEtsy": "Importar desde Etsy",
     "noStoresFound": "No se encontraron tiendas en esta categoría.",
     "viewAllStores": "Ver todas las tiendas",
     "onlineStore": "Tienda en línea",
@@ -1136,10 +1111,7 @@
   "myListings": {
     "title": "Mis anuncios",
     "subtitle": "Administra tus artículos en venta",
-    "createButton": "Crear nuevo anuncio",
     "noListingsTitle": "Aún no hay anuncios",
-    "noListingsBody": "No has publicado ningún artículo para la venta. Comienza a vender hoy para llegar a compradores en toda la red del AT Protocol.",
-    "createFirst": "Crea tu primer anuncio →",
     "hiddenFromFriends": "Oculto para amigos",
     "nsfwReveal": "NSFW — Haz clic para revelar",
     "view": "Ver",
@@ -1167,7 +1139,6 @@
       "titleGradient": "Web Abierta.",
       "subtitle": "Convierte tu perfil de Atmosphere en una vitrina.",
       "subtitleHighlight": "Cero comisiones. Sin ataduras. 100% tuyo.",
-      "ctaClaim": "Reclamar Mi Tienda",
       "ctaExplore": "Explorar Anuncios"
     },
     "theWhy": {
@@ -1269,7 +1240,6 @@
     },
     "cta": {
       "title": "¿Listo para recuperar tu comercio?",
-      "claim": "Reclamar Mi Tienda",
       "browse": "Explorar Anuncios"
     }
   },
@@ -1330,5 +1300,11 @@
     "reauthTitle": "Necesitas iniciar sesión una vez más",
     "reauthBody": "Tu cuenta tiene que autorizar que Open Market guarde los datos de tu tienda. Inicia sesión de nuevo y guarda.",
     "reauthAction": "Iniciar sesión de nuevo"
+  },
+  "newListingsClosed": {
+    "title": "Ya no se aceptan anuncios nuevos",
+    "body": "Open Market cierra el 15 de enero de 2027, así que ya no aceptamos anuncios nuevos. Hasta entonces puedes editar o eliminar los que ya tienes.",
+    "myListings": "Mis anuncios",
+    "browse": "Explorar anuncios"
   }
 }

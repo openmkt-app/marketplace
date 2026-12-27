@@ -158,12 +158,6 @@ const NavbarContent = () => {
               <span className="text-sm font-medium">{t('gallery')}</span>
             </Link>
 
-            <Link
-              href="/create-listing"
-              className="hidden sm:flex items-center gap-2 bg-slate-900 text-white px-4 py-2 rounded-full hover:bg-slate-800 transition-colors"
-            >
-              <span className="text-sm font-medium">{t('sellItem')}</span>
-            </Link>
 
             <LanguageSwitcher />
 
@@ -240,13 +234,6 @@ const NavbarContent = () => {
               onClick={() => setIsMenuOpen(false)}
             >
               {t('gallery')}
-            </Link>
-            <Link
-              href="/create-listing"
-              className={`block px-4 py-2 rounded-lg text-sm font-medium transition-colors ${isActive('/create-listing') ? 'bg-primary-color/10 text-primary-color' : 'text-slate-600 hover:bg-gray-50'}`}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {t('sellItem')}
             </Link>
 
             <div className="px-4 py-2">

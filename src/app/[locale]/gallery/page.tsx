@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Link } from '@/i18n/navigation';
 import { getTranslations } from 'next-intl/server';
 import { Palette } from 'lucide-react';
 import { getVerifiedSellers } from '@/lib/server/fetch-mall-sellers';
@@ -102,46 +101,11 @@ export default async function GalleryPage({
             <div className="mx-auto h-20 w-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
               <Palette size={32} className="text-gray-400" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">{t('noArtistsTitle')}</h3>
-            <p className="text-gray-500 max-w-md mx-auto mb-6">
-              {t('noArtistsBody')}
-            </p>
-            <Link
-              href="/create-listing"
-              className="inline-flex items-center px-6 py-3 bg-rose-600 text-white rounded-xl font-medium hover:bg-rose-700 transition-colors"
-            >
-              {t('listYourCommissions')}
-            </Link>
+            <h3 className="text-lg font-medium text-gray-900">{t('noArtistsTitle')}</h3>
           </div>
         ) : (
           <GalleryGrid sellers={artists} />
         )}
-      </div>
-
-      {/* CTA Section */}
-      <div className="bg-white border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('ctaTitle')}</h2>
-            <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-              {t('ctaBody')}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/create-listing"
-                className="px-6 py-3 bg-rose-600 text-white rounded-xl font-medium hover:bg-rose-700 transition-colors"
-              >
-                {t('listYourCommissions')}
-              </Link>
-              <Link
-                href="/mall"
-                className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
-              >
-                {t('browseMall')}
-              </Link>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   );

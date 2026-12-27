@@ -69,15 +69,9 @@ export default function ProfilePage() {
           <h2 className="text-2xl font-bold mb-4">My Listings</h2>
           
           <div className="bg-white rounded-lg shadow-md p-6 text-center">
-            <p className="text-gray-600 mb-4">
+            <p className="text-gray-600">
               You don&apos;t have any active listings yet.
             </p>
-            <Link 
-              href="/create-listing"
-              className="inline-block py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-md"
-            >
-              Create Your First Listing
-            </Link>
           </div>
         </div>
       </main>

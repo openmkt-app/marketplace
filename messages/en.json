@@ -21,7 +21,6 @@
     "browse": "Browse Listings",
     "mall": "The Mall",
     "gallery": "The Gallery",
-    "sellItem": "Sell Item",
     "myListings": "My Listings",
     "logIn": "Log In",
     "logOut": "Log Out",
@@ -37,7 +36,6 @@
     "quickLinks": "Quick Links",
     "home": "Home",
     "browse": "Browse Listings",
-    "createListing": "Create Listing",
     "signIn": "Sign In",
     "community": "Community",
     "whatIsOpenMarket": "What's Open Market?",
@@ -97,8 +95,6 @@
     "viewDetails": "View Details",
     "mapViewComingSoon": "Map view is coming soon! Listings will be displayed on an interactive map.",
     "noListingsTitle": "No Listings Yet",
-    "noListingsBody": "Be the first to list an item on the decentralized marketplace!",
-    "listFirstItem": "List Your First Item",
     "noResultsTitle": "No Matching Listings",
     "noResultsBody": "We couldn't find any listings matching your current filters. Try adjusting your search criteria.",
     "resetFilters": "Reset Filters",
@@ -146,16 +142,9 @@
     "activeStores": "Active Stores",
     "itemsListed": "Items Listed",
     "noStoresTitle": "No online stores yet",
-    "noStoresBody": "Be the first to open an online storefront! Create a listing and check \"Online / Store Listing\" to appear here.",
-    "createFirst": "Create Your First Listing",
     "commissionPromoTitle": "Looking for commission art?",
     "commissionPromoBody": "The Gallery features Atmosphere artists open for commissions — illustrations, graphic design, and more.",
-    "visitGallery": "Visit The Gallery",
-    "ctaTitle": "Want to open your own store?",
-    "ctaBody": "It's free and easy! Just log in with your Atmosphere account and create your first listing.",
-    "createListing": "Create a Listing",
-    "importEtsy": "Import from Etsy",
-    "readSellerGuide": "Read the Seller Guide"
+    "visitGallery": "Visit The Gallery"
   },
   "gallery": {
     "metadata": {
@@ -170,11 +159,6 @@
     "artists": "Artists",
     "commissionTypes": "Commission Types",
     "noArtistsTitle": "No commission artists yet",
-    "noArtistsBody": "Be the first! Create a listing under \"Digital Arts & Commissions\" to appear in The Gallery.",
-    "listYourCommissions": "List Your Commissions",
-    "ctaTitle": "Want to showcase your commissions?",
-    "ctaBody": "It's free! Log in with your Atmosphere account, create a listing under Digital Arts & Commissions, and you'll automatically appear in The Gallery.",
-    "browseMall": "Browse The Mall",
     "filters": {
       "all": "All Artists",
       "illustration": "Illustration",
@@ -184,8 +168,6 @@
       "otherDigital": "Other Digital"
     },
     "noFiltered": "No artists found for this category yet.",
-    "ctaCardTitle": "Open for Commissions?",
-    "ctaCardBody": "List your commission types on Open Market and get discovered by the Atmosphere community.",
     "commissionsOpen": "{count, plural, =0 {No commission types open} one {# commission type open} other {# commission types open}}",
     "waitlist": "Waitlist / Closed",
     "portfolio": "Portfolio",
@@ -259,10 +241,7 @@
     "commTip1": "Respond to messages as quickly as you can.",
     "commTip2": "Be polite and professional.",
     "commTip3": "Clearly state your availability for meeting up.",
-    "commTip4": "Mark items as \"Sold\" immediately after the sale.",
-    "ctaTitle": "Ready to start selling?",
-    "ctaBody": "Join our community of buyers and sellers today. It's free, decentralized, and built on the open web.",
-    "ctaButton": "Create Your First Listing"
+    "commTip4": "Mark items as \"Sold\" immediately after the sale."
   },
   "privacyPolicy": {
     "metadata": {
@@ -817,10 +796,6 @@
     }
   },
   "mallGrid": {
-    "ctaTitle": "Get Discovered on the Atmosphere",
-    "ctaDescription": "Don't rebuild your store from scratch. Setup your profile, use our Magic Link to index your existing shop, and start getting views in minutes.",
-    "claimSpot": "Claim My Spot",
-    "importEtsy": "Import from Etsy",
     "noStoresFound": "No stores found in this category.",
     "viewAllStores": "View all stores",
     "onlineStore": "Online Store",
@@ -1136,10 +1111,7 @@
   "myListings": {
     "title": "My Listings",
     "subtitle": "Manage your items for sale",
-    "createButton": "Create New Listing",
     "noListingsTitle": "No listings yet",
-    "noListingsBody": "You haven't listed any items for sale. Start selling today to reach buyers across the AT Protocol network.",
-    "createFirst": "Create your first listing →",
     "hiddenFromFriends": "Hidden from Friends",
     "nsfwReveal": "NSFW — Click to reveal",
     "view": "View",
@@ -1167,7 +1139,6 @@
       "titleGradient": "Open Web.",
       "subtitle": "Turn your Atmosphere profile into a storefront.",
       "subtitleHighlight": "Zero fees. No lock-in. 100% owned by you.",
-      "ctaClaim": "Claim My Shop",
       "ctaExplore": "Explore Listings"
     },
     "theWhy": {
@@ -1269,7 +1240,6 @@
     },
     "cta": {
       "title": "Ready to reclaim your commerce?",
-      "claim": "Claim My Storefront",
       "browse": "Browse Listings"
     }
   },
@@ -1330,5 +1300,11 @@
     "reauthTitle": "One quick sign-in needed",
     "reauthBody": "Your account has to say yes to Open Market saving your shop details. Sign in again, then save.",
     "reauthAction": "Sign in again"
+  },
+  "newListingsClosed": {
+    "title": "New listings are closed",
+    "body": "Open Market closes on January 15, 2027, so we are no longer taking new listings. Until then you can still edit or delete the ones you have.",
+    "myListings": "My Listings",
+    "browse": "Browse Listings"
   }
 }

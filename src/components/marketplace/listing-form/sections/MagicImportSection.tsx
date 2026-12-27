@@ -341,12 +341,6 @@ export default function MagicImportSection() {
                 'Upload Etsy Export CSV'
               )}
             </button>
-            <a
-              href="/mall/import"
-              className="text-orange-700 border border-orange-300 hover:bg-orange-100 text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
-            >
-              Import Your Whole Store
-            </a>
           </div>
           {csvError && (
             <p className="text-red-600 text-xs mt-2">⚠️ {csvError}</p>

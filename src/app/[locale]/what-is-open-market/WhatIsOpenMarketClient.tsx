@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ArrowLeft, ArrowRight, ShoppingBag, Store, Shield, MessageCircle, Globe, Search, Database, Lock, Users, ChevronDown, Sparkles, CircleCheck, Zap, AtSign, Camera, Link as LinkIcon } from 'lucide-react';
+import { ArrowLeft, ShoppingBag, Store, Shield, MessageCircle, Globe, Search, Database, Lock, Users, ChevronDown, Sparkles, CircleCheck, Zap, AtSign, Camera, Link as LinkIcon } from 'lucide-react';
 
 export default function WhatIsOpenMarketClient() {
     const t = useTranslations('whatIsOpenMarket');
@@ -44,9 +44,6 @@ export default function WhatIsOpenMarketClient() {
                     </div>
                     <div className="transition-all duration-1000 transform opacity-100 translate-y-0">
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                            <Link href="/create-listing" className="w-full sm:w-auto bg-slate-900 text-white px-6 py-3 rounded-full font-bold text-base shadow-xl shadow-slate-200 hover:shadow-2xl hover:bg-blue-600 hover:shadow-blue-200 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
-                                {t('hero.ctaClaim')} <ArrowRight size={16} />
-                            </Link>
                             <Link href="/mall" className="w-full sm:w-auto bg-white text-slate-700 border border-gray-200 px-6 py-3 rounded-full font-bold text-base hover:bg-gray-50 hover:border-gray-300 transition-all flex items-center justify-center">
                                 {t('hero.ctaExplore')}
                             </Link>
@@ -370,9 +367,6 @@ export default function WhatIsOpenMarketClient() {
                 <div className="max-w-2xl mx-auto px-6">
                     <h2 className="text-3xl font-bold mb-8">{t('cta.title')}</h2>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link href="/create-listing" className="bg-slate-900 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-800 transition-all shadow-xl hover:-translate-y-1">
-                            {t('cta.claim')}
-                        </Link>
                         <Link href="/mall" className="bg-white text-slate-900 border border-slate-200 px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-50 transition-all">
                             {t('cta.browse')}
                         </Link>

@@ -98,16 +98,7 @@ export default async function MallPage({
             <div className="mx-auto h-20 w-20 bg-gray-100 rounded-full flex items-center justify-center mb-4">
               <Store size={32} className="text-gray-400" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">{t('noStoresTitle')}</h3>
-            <p className="text-gray-500 max-w-md mx-auto">
-              {t('noStoresBody')}
-            </p>
-            <Link
-              href="/create-listing"
-              className="mt-6 inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors"
-            >
-              {t('createFirst')}
-            </Link>
+            <h3 className="text-lg font-medium text-gray-900">{t('noStoresTitle')}</h3>
           </div>
         ) : (
           <MallGrid sellers={sellers} />
@@ -130,38 +121,6 @@ export default async function MallPage({
           >
             {t('visitGallery')}
           </Link>
-        </div>
-      </div>
-
-      {/* CTA Section */}
-      <div className="bg-white border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="text-center">
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('ctaTitle')}</h2>
-            <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-              {t('ctaBody')}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link
-                href="/create-listing"
-                className="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-colors"
-              >
-                {t('createListing')}
-              </Link>
-              <Link
-                href="/mall/import"
-                className="px-6 py-3 bg-orange-500 text-white rounded-xl font-medium hover:bg-orange-600 transition-colors"
-              >
-                {t('importEtsy')}
-              </Link>
-              <Link
-                href="/community/seller-guide"
-                className="px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
-              >
-                {t('readSellerGuide')}
-              </Link>
-            </div>
-          </div>
         </div>
       </div>
     </div>
