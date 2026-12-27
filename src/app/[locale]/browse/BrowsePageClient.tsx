@@ -27,7 +27,7 @@ import { formatPrice, formatDate, formatLocation } from '@/lib/price-utils';
 import { formatCategoryDisplay, getCategoryName, getSubcategoryName, getListingSubcategory, getListingSubcategoryId, extractSubcategoryFromDescription } from '@/lib/category-utils';
 import { useLocalStorage } from '@/hooks/useLocalStorage';
 import { isOnlineStore } from '@/lib/location-utils';
-import { Globe, MapPin } from 'lucide-react';
+import { ArrowRight, Globe, Heart, MapPin } from 'lucide-react';
 
 // Fix the location filter utility functions types to match MarketplaceListing
 const fixFilterResults = <T extends { location: any }>(listings: T[]): MarketplaceListing[] => {
@@ -331,8 +331,9 @@ function sortListings(
   }
 }
 
-// Hero section component for when we have few listings
-const HeroSection = ({ listingCount, locationName }: { listingCount: number; locationName?: string }) => {
+// Farewell banner. Shown to everyone, signed in or not: the sellers it thanks
+// are the people most likely to be signed in.
+const HeroSection = () => {
   const t = useTranslations('browse');
   return (
     <div className="relative z-10 px-8 py-16 sm:px-12 sm:py-20 flex flex-col lg:flex-row items-center justify-between gap-12 bg-slate-900 rounded-3xl overflow-hidden mb-12">
@@ -341,8 +342,8 @@ const HeroSection = ({ listingCount, locationName }: { listingCount: number; loc
 
       <div className="max-w-xl text-center lg:text-left space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/10 backdrop-blur-md text-xs font-semibold tracking-wider uppercase text-sky-100 mx-auto lg:mx-0">
-          <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
-          {t('liveOnAtp')}
+          <span className="w-2 h-2 rounded-full bg-yellow-400"></span>
+          {t('heroBadge')}
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-white">
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-200 to-yellow-200">{t('heroTitleLine1')}</span> <br />
@@ -353,70 +354,26 @@ const HeroSection = ({ listingCount, locationName }: { listingCount: number; loc
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4 pt-4 justify-center lg:justify-start">
           <Link
-            href="/create-listing"
+            href="/mall"
             className="w-full sm:w-auto px-8 py-4 bg-yellow-400 text-slate-900 rounded-full font-bold text-sm shadow-lg hover:shadow-yellow-400/20 hover:bg-yellow-300 transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2"
           >
-            {t('startSelling')}
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-arrow-right" aria-hidden="true">
-              <path d="M5 12h14"></path>
-              <path d="m12 5 7 7-7 7"></path>
-            </svg>
+            {t('visitMall')}
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
           <Link
-            href="/login"
+            href="/gallery"
             className="w-full sm:w-auto px-8 py-4 bg-transparent border border-white/20 text-white rounded-full font-bold text-sm hover:bg-white/10 transition-all backdrop-blur-sm flex items-center justify-center gap-2"
           >
-            {t('signIn')}
+            {t('visitGallery')}
           </Link>
         </div>
       </div>
 
-      {/* 3D Card Effect */}
-      <div className="relative w-full max-w-sm lg:max-w-md perspective-1000 hidden sm:block">
-        <div className="relative bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 shadow-2xl transform rotate-[-2deg] hover:rotate-0 transition-all duration-500">
-          <div className="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
-            <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-yellow-400 to-orange-400"></div>
-              <div className="text-xs font-medium text-white">@alice.bsky.social</div>
-            </div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shopping-bag text-sky-200" aria-hidden="true">
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-              <path d="M3.103 6.034h17.794"></path>
-              <path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"></path>
-            </svg>
-          </div>
-          <div className="aspect-[4/3] rounded-lg bg-gray-800 mb-4 overflow-hidden relative group">
-            {/* Using a placeholder or the unsplash image from prompt */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-700"
-              alt={t('productAlt')}
-              src="/images/headphone-hero.jpg"
-            />
-            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/60 to-transparent p-3 flex justify-end">
-              <span className="bg-yellow-400 text-slate-900 text-xs font-bold px-2 py-1 rounded shadow-sm">$120.00</span>
-            </div>
-          </div>
-          <div className="space-y-1 mb-4">
-            <div className="h-4 bg-white/20 rounded w-3/4"></div>
-            <div className="h-4 bg-white/10 rounded w-1/2"></div>
-          </div>
-          <div className="w-full py-3 bg-sky-600 text-white rounded-lg font-semibold text-sm shadow-lg shadow-sky-900/20 text-center cursor-default">
-            {t('buyNow')}
-          </div>
-        </div>
-
-        <div className="absolute -right-4 top-12 bg-white text-slate-900 p-3 rounded-xl shadow-xl flex items-center gap-3 animate-bounce">
-          <div className="w-8 h-8 rounded-full bg-yellow-100 flex items-center justify-center text-yellow-600">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-zap" aria-hidden="true">
-              <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path>
-            </svg>
-          </div>
-          <div>
-            <div className="text-xs font-bold">{t('newOffer')}</div>
-            <div className="text-[10px] text-gray-500">{t('justNow')}</div>
-          </div>
-        </div>
+      <div className="w-full max-w-xl lg:max-w-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-4">
+        <Heart size={28} className="text-yellow-400" aria-hidden="true" />
+        <h2 className="text-2xl font-bold text-white">{t('thanksTitle')}</h2>
+        <p className="text-slate-200 leading-relaxed">{t('thanksBody')}</p>
+        <p className="text-sm text-slate-300 leading-relaxed border-t border-white/10 pt-4">{t('thanksNote')}</p>
       </div>
     </div>
   );
@@ -935,10 +892,7 @@ const BrowsePageClient = ({ initialListings = [] }: BrowsePageClientProps) => {
           </div>
         )}
 
-        {/* Hero Section for low inventory / onboarding - Logged out users only */}
-        {!auth.isLoggedIn && (
-          <HeroSection listingCount={allListings.length} locationName={locationDisplayName} />
-        )}
+        <HeroSection />
 
         {error && (
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-6">
@@ -1039,9 +993,6 @@ const BrowsePageClient = ({ initialListings = [] }: BrowsePageClientProps) => {
           </div>
         ) : filteredListings.length > 0 ? (
           <div>
-            {/* Show hero section when we have few items and user is not logged in - MOVED TO TOP */}
-            {/* Removed duplicate HeroSection */}
-
             {/* Section title for featured listings when showing hero */}
             {!auth.isLoggedIn && allListings.length < 10 && allListings.length > 0 && (
               <div className="mb-6">
